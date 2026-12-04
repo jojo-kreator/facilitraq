@@ -1,0 +1,32 @@
+{
+  "name": "facilitraq",
+  "productName": "FaciliTraq",
+  "version": "1.0.0",
+  "description": "Church facility management",
+  "author": "Facility team",
+  "private": true,
+  "main": "electron/main.js",
+  "devDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@supabase/supabase-js": "2.111.0",
+    "jsqr": "1.4.0",
+    "qrcode-generator": "1.4.4",
+    "electron": "^45.0.0",
+    "electron-builder": "26.15.7"
+  },
+  "build": {
+    "appId": "org.facilitraq.app",
+    "productName": "FaciliTraq",
+    "files": ["electron/**", "web/**", "package.json"],
+    "icon": "assets/icon.png",
+    "win": { "target": "nsis" },
+    "nsis": { "artifactName": "FaciliTraq-Windows-Setup.${ext}" },
+    "mac": { "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }], "identity": "-", "hardenedRuntime": false,
+      "artifactName": "FaciliTraq-Mac-${arch}.${ext}",
+      "extendInfo": { "NSCameraUsageDescription": "FaciliTraq uses the camera to scan QR labels." } }
+  }
+}
